@@ -201,3 +201,21 @@ textarea { height: auto; padding: 12px 16px; resize: vertical; }
 .bottle canvas, .bottle img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .bottle img { pointer-events: none; }
 @media (max-width: 760px) { .bottle { transform: scale(1.08); } .hero .field { margin-bottom: 10px; } }
+
+/* official coin strip */
+.cabar { background: var(--ink); color: #e9e4f7; font-size: 13px; }
+.cabar .wrap { display: flex; justify-content: center; padding-top: 7px; padding-bottom: 7px; }
+.castrip { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
+.castrip .ct-k { color: #a59fbd; white-space: nowrap; }
+.castrip .ct-t { font-weight: 600; white-space: nowrap; }
+.castrip .ct-a { font-family: var(--mono); font-size: 12px; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.castrip .ct-b { flex: none; height: 24px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit; font: 500 12px var(--sans); cursor: pointer; }
+.castrip .ct-b:hover { border-color: #fff; }
+.castrip .ct-l { flex: none; color: #c4b2ff; border-bottom: 1px solid rgba(196,178,255,.35); }
+.foot-ca { grid-column: 1 / -1; padding-top: 6px; }
+.foot-ca .castrip { color: var(--ink); font-size: 13px; flex-wrap: wrap; }
+.foot-ca .castrip .ct-k { color: var(--mute); }
+.foot-ca .castrip .ct-b { border-color: var(--line); }
+.foot-ca .castrip .ct-b:hover { border-color: var(--ink); }
+.foot-ca .castrip .ct-l { color: var(--acc); border-color: var(--line); }
+@media (max-width: 760px) { .cabar .castrip .ct-k { display: none; } .cabar { font-size: 12px; } .castrip { gap: 9px; } }
