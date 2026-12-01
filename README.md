@@ -4,7 +4,7 @@
 
 **Coins that come with a proof.** A Solana launchpad where the launch curve's rules are written as Lean 4 theorems, every coin page shows those theorems, and the page checks live mainnet state against them on each load.
 
-Live: **https://lean-pad.vercel.app**
+Live: **https://leanpad.click**
 
 The idea comes from a post by Toly (Anatoly Yakovenko): *"I can build the most complex defi products in lean and have it prove that my bug bounty is impossible to claim."* LeanPad turns that into a product: each coin carries an "unclaimable bounty", a payout for anyone who reaches a state where one of the curve's invariants breaks, next to a Lean theorem that says no such state is reachable.
 

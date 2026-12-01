@@ -113,7 +113,7 @@ og = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewB
 <text x="80" y="384" font-family="Newsreader" font-size="78" fill="{INK}" letter-spacing="-2">with a <tspan font-style="italic" fill="#6d4ae0">proof.</tspan></text>
 <text x="80" y="460" font-family="Geist" font-size="25" fill="#3b3554">Every curve rule is a Lean 4 theorem, checked live</text>
 <text x="80" y="494" font-family="Geist" font-size="25" fill="#3b3554">against Solana mainnet.</text>
-<text x="80" y="566" font-family="JetBrains Mono" font-size="18" fill="#7a7491" letter-spacing="1">lean-pad.vercel.app</text>
+<text x="80" y="566" font-family="JetBrains Mono" font-size="18" fill="#7a7491" letter-spacing="1">leanpad.click</text>
 </svg>'''
 cairosvg.svg2png(bytestring=og.encode(), write_to=f'{OUT}/og.png')
 cairosvg.svg2png(bytestring=og.encode(), write_to='app/opengraph-image.png')
