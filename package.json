@@ -1,0 +1,33 @@
+{
+  "name": "leanpad",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3391",
+    "build": "next build",
+    "start": "next start -p 3391",
+    "sim": "tsx scripts/sim-launch.mts"
+  },
+  "dependencies": {
+    "@pump-fun/pump-sdk": "^2.0.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@types/three": "^0.187.0",
+    "@vercel/blob": "^2.8.1",
+    "@wallet-standard/app": "^1.1.0",
+    "bn.js": "^5.2.5",
+    "next": "16.3.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0"
+  }
+}

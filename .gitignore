@@ -1,0 +1,25 @@
+# deps and builds
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env and secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+*keypair*.json
+id.json
+wallet*.json
+secrets/
+.secrets/
+
+# platform
+.vercel/
+.DS_Store
+shots/

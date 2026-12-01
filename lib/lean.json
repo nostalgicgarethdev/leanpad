@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "kind": "def",
+   "name": "bps",
+   "doc": "Basis-point denominator.",
+   "lean": "def bps : Nat := 10000"
+  },
+  {
+   "kind": "def",
+   "name": "fee",
+   "doc": "Fee taken on an amount at `feeBps`.",
+   "lean": "def fee (amount feeBps : Nat) : Nat := amount * feeBps / bps"
+  },
+  {
+   "kind": "def",
+   "name": "calcBuyTokens",
+   "doc": "Tokens out for `lamportsIn` on a virtual constant-product curve.",
+   "lean": "def calcBuyTokens (vSol vTok lamportsIn feeBps : Nat) : Nat :=\n  let netSol := lamportsIn - fee lamportsIn feeBps\n  netSol * vTok / (vSol + netSol)"
+  },
+  {
+   "kind": "def",
+   "name": "calcSellSol",
+   "doc": "SOL out (after fee) for selling `tokensIn`.",
+   "lean": "def calcSellSol (vSol vTok tokensIn feeBps : Nat) : Nat :=\n  let gross := tokensIn * vSol / (vTok + tokensIn)\n  gross - fee gross feeBps"
+  },
+  {
+   "kind": "theorem",
+   "name": "fee_le_amount",
+   "doc": "The fee can never exceed the amount it is charged on.",
+   "lean": "theorem fee_le_amount (amount feeBps : Nat) (h : feeBps \u2264 bps) :\n    fee amount feeBps \u2264 amount"
+  },
+  {
+   "kind": "theorem",
+   "name": "curve_buy_preserves_k",
+   "doc": "Buying never decreases `k = vSol * vTok`.",
+   "lean": "theorem curve_buy_preserves_k (vSol vTok lamportsIn feeBps : Nat) :\n    let netSol := lamportsIn - fee lamportsIn feeBps\n    (vSol + netSol) * (vTok - calcBuyTokens vSol vTok lamportsIn feeBps)\n      \u2265 vSol * vTok"
+  },
+  {
+   "kind": "theorem",
+   "name": "buy_never_drains_tokens",
+   "doc": "A buy can never empty the token side of the curve.",
+   "lean": "theorem buy_never_drains_tokens (vSol vTok lamportsIn feeBps : Nat)\n    (hsol : 0 < vSol) (htok : 0 < vTok) :\n    calcBuyTokens vSol vTok lamportsIn feeBps < vTok"
+  },
+  {
+   "kind": "theorem",
+   "name": "curve_sell_bounded_by_reserve",
+   "doc": "A sell never pays out more than the SOL side of the curve.",
+   "lean": "theorem curve_sell_bounded_by_reserve (vSol vTok tokensIn feeBps : Nat)\n    (hsol : 0 < vSol) (htok : 0 < vTok) :\n    calcSellSol vSol vTok tokensIn feeBps < vSol"
+  },
+  {
+   "kind": "def",
+   "name": "step",
+   "doc": "Execute one instruction. `none` means the transaction is rejected.",
+   "lean": "def step (s : State) : Ix \u2192 Option State\n  | .buy lamportsIn minOut =>\n    let out := calcBuyTokens s.vSol s.vTok lamportsIn s.feeBps\n    let net := lamportsIn - fee lamportsIn s.feeBps\n    if out < minOut \u2228 s.supply + out > s.maxSupply \u2228 out \u2265 s.vTok then none\n    else some { s with vSol := s.vSol + net, vTok := s.vTok - out,\n                       realSol := s.realSol + net, supply := s.supply + out }\n  | .sell tokensIn minOut =>\n    let out := calcSellSol s.vSol s.vTok tokensIn s.feeBps\n    let gross := tokensIn * s.vSol / (s.vTok + tokensIn)\n    if out < minOut \u2228 tokensIn > s.supply \u2228 gross > s.realSol then none\n    else some { s with vSol := s.vSol - gross, vTok := s.vTok + tokensIn,\n                       realSol := s.realSol - out, supply := s.supply - tokensIn }"
+  },
+  {
+   "kind": "def",
+   "name": "Safe",
+   "doc": "What must hold forever.",
+   "lean": "def Safe (s : State) : Prop :=\n  s.supply \u2264 s.maxSupply \u2227 s.feeBps \u2264 bps \u2227 0 < s.vTok"
+  },
+  {
+   "kind": "theorem",
+   "name": "step_safe",
+   "doc": "One step preserves `Safe`.",
+   "lean": "theorem step_safe {s s' : State} (ix : Ix) (h : Safe s) (hs : step s ix = some s') :\n    Safe s'"
+  },
+  {
+   "kind": "theorem",
+   "name": "reachable_safe",
+   "doc": "Every reachable state is safe.",
+   "lean": "theorem reachable_safe {s : State} (h : Reachable s) : Safe s"
+  },
+  {
+   "kind": "theorem",
+   "name": "supply_capped",
+   "doc": "Supply can never exceed the cap set at launch.",
+   "lean": "theorem supply_capped {s : State} (h : Reachable s) : s.supply \u2264 s.maxSupply"
+  },
+  {
+   "kind": "theorem",
+   "name": "fee_immutable",
+   "doc": "The fee can never be raised: it is the same in every state after launch.",
+   "lean": "theorem fee_immutable {s s' : State} (ix : Ix) (hs : step s ix = some s') :\n    s'.feeBps = s.feeBps \u2227 s'.maxSupply = s.maxSupply"
+  },
+  {
+   "kind": "def",
+   "name": "BountyClaimable",
+   "doc": "The claim condition of the bounty.",
+   "lean": "def BountyClaimable : Prop :=\n  \u2203 s, Reachable s \u2227 \u00ac Safe s"
+  },
+  {
+   "kind": "theorem",
+   "name": "bounty_unclaimable",
+   "doc": "",
+   "lean": "theorem bounty_unclaimable : \u00ac BountyClaimable"
+  }
+ ],
+ "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "ok": true,
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "checked": "2026-12-01T14:34+02:00",
+ "lines": 186
+}

@@ -1,0 +1,8 @@
+'Curve.bounty_unclaimable' depends on axioms: [propext, Quot.sound]
+'Curve.curve_buy_preserves_k' depends on axioms: [propext, Quot.sound]
+'Curve.buy_never_drains_tokens' depends on axioms: [propext, Quot.sound]
+'Curve.curve_sell_bounded_by_reserve' depends on axioms: [propext, Quot.sound]
+'Curve.fee_le_amount' depends on axioms: [propext]
+'Curve.fee_immutable' does not depend on any axioms
+'Curve.supply_capped' depends on axioms: [propext, Quot.sound]
+exit 0
