@@ -6,6 +6,8 @@
 
 Live: **https://leanpad.click**
 
+Official coin: **$LeanPad** `J1tdafBszkNdWMgsFsoeqHKyp4UGVdJ8TDm3UBptpump` (Solana, launched on pump.fun; LeanPad is not affiliated with pump.fun).
+
 The idea comes from a post by Toly (Anatoly Yakovenko): *"I can build the most complex defi products in lean and have it prove that my bug bounty is impossible to claim."* LeanPad turns that into a product: each coin carries an "unclaimable bounty", a payout for anyone who reaches a state where one of the curve's invariants breaks, next to a Lean theorem that says no such state is reachable.
 
 ## The proofs
